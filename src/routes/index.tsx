@@ -3,7 +3,6 @@ import { useState, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { SettingsPanel } from "@/components/SettingsPanel";
-import { InstallButton } from "@/components/InstallButton";
 import {
   Infinity as InfinityIcon, LineChart, Calculator, Grid3X3,
   ArrowRight,
@@ -351,7 +350,6 @@ function Index() {
             </nav>
 
             <div className="ml-auto sm:ml-0 sm:justify-self-end flex items-center gap-2">
-              <InstallButton />
               <SettingsPanel />
             </div>
           </div>
