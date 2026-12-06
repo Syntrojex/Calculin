@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { enableSlowSpin } from "@/lib/slow-spin";
 import { makeAxisLabelSprite, makeAxisRod } from "./graph3d-helpers";
 import { fitScale, colormap, meshFromSurface, type ShapeData } from "@/lib/param3d";
 
@@ -43,6 +44,7 @@ export function ParametricGraph3D({ data, range = 5, fillParent = false, label }
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
+    enableSlowSpin(controls);
     controls.minDistance = range * 0.45;
     controls.maxDistance = range * 7;
     controls.maxPolarAngle = Math.PI * 0.97;

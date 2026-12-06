@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { enableSlowSpin } from "@/lib/slow-spin";
 import { parse } from "mathjs";
 import { makeAxisLabelSprite, makeAxisRod } from "./graph3d-helpers";
 
@@ -144,6 +145,7 @@ export function ImplicitSurface3D({
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.07;
+      enableSlowSpin(controls);
       controls.minDistance = range * 0.35;
       controls.maxDistance = range * 8;
 

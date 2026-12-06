@@ -3,6 +3,7 @@ import { useState, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { SettingsPanel } from "@/components/SettingsPanel";
+import { InstallButton } from "@/components/InstallButton";
 import {
   Infinity as InfinityIcon, LineChart, Calculator, Grid3X3,
   ArrowRight,
@@ -143,6 +144,9 @@ const PREMIUM_CSS = `
   .calc-tile-sym { display: inline-block; transition: transform .3s cubic-bezier(.2,.9,.3,1.3), text-shadow .3s; transform-origin: left center; }
   .calc-tile:hover .calc-tile-sym { transform: scale(1.14) translateY(-2px); text-shadow: 0 0 22px color-mix(in oklab, var(--primary) 80%, transparent); }
   .calc-tile:active { transform: translateY(-1px) scale(.985); }
+  /* Selected tool sits slightly raised above the rest */
+  .calc-tile[data-active="true"] { translate: 0 -8px; }
+  .calc-tile[data-active="true"]:hover { transform: none; }
   @keyframes calcRing { to { background-position: 300% 0; } }
 
 
@@ -320,7 +324,7 @@ function Index() {
       <div className="calc-aurora" aria-hidden="true" />
       <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-lg sm:border-0 sm:bg-transparent sm:backdrop-blur-none sm:pt-4">
         <div className="mx-auto max-w-4xl lg:max-w-6xl px-3 sm:px-4">
-          <div className="flex items-center gap-2 lg:gap-6 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:rounded-full sm:border sm:border-border/60 sm:bg-card/60 sm:backdrop-blur-xl sm:shadow-lg sm:py-2.5 sm:pl-5 sm:pr-3">
+          <div className="flex items-center gap-2 lg:gap-6 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:rounded-full sm:border sm:border-border/60 sm:bg-card/50 sm:bg-gradient-to-b sm:from-white/[0.07] sm:to-white/[0.01] sm:backdrop-blur-2xl sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_40px_-22px_rgba(0,0,0,0.55)] sm:py-2 sm:pl-5 sm:pr-2.5">
             <div className="flex items-center gap-2 shrink-0 sm:justify-self-start">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground font-bold text-lg shadow-sm sm:from-amber-200 sm:to-amber-500 sm:text-amber-950 sm:shadow-[0_0_18px_rgba(244,213,141,0.35)]">
                 ∫
@@ -329,7 +333,7 @@ function Index() {
             </div>
 
             {/* Desktop category row — mobile keeps the hamburger Sheet below instead */}
-            <nav className="hidden sm:flex items-center justify-center gap-0.5 min-w-0 max-w-full sm:overflow-visible rounded-full border border-border/50 bg-muted/40 p-1">
+            <nav className="hidden sm:flex items-center justify-center gap-0.5 min-w-0 max-w-full sm:overflow-visible rounded-full p-0">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.key}
@@ -346,7 +350,8 @@ function Index() {
               ))}
             </nav>
 
-            <div className="ml-auto sm:ml-0 sm:justify-self-end">
+            <div className="ml-auto sm:ml-0 sm:justify-self-end flex items-center gap-2">
+              <InstallButton />
               <SettingsPanel />
             </div>
           </div>
@@ -403,6 +408,7 @@ function Index() {
                         e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
                         e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
                       }}
+                      data-active={active ? "true" : undefined}
                       className={`calc-tile relative rounded-2xl border px-4 pt-4 pb-3.5 text-left ${
                         active
                           ? "border-primary/60 bg-gradient-to-br from-primary/30 to-cyan-400/10 shadow-[0_18px_50px_-14px] shadow-primary/50"
@@ -467,7 +473,7 @@ function Index() {
 
       {/* Mobile floating bottom bar */}
       <nav
-        className="sm:hidden fixed inset-x-3 z-50 flex items-center justify-around rounded-full border border-white/15 bg-background/70 px-2 py-1.5 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+        className="sm:hidden fixed inset-x-3 z-50 flex items-center justify-around rounded-full border border-white/15 bg-background/[0.98] dark:bg-background/70 px-2 py-1.5 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
         style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
         aria-label="Main navigation"
       >

@@ -97,7 +97,7 @@ export function SettingsPanel() {
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-full"
+          className="rounded-full sm:border sm:border-border/60 sm:bg-background/40 sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
           aria-label="Open settings"
         >
           <motion.span

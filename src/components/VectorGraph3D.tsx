@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { enableSlowSpin } from "@/lib/slow-spin";
 import { makeAxisLabelSprite } from "./graph3d-helpers";
 import type { Scene as VScene } from "@/lib/vector-scene";
 import type { Vec3 } from "@/lib/vector-solver";
@@ -48,6 +49,7 @@ export function VectorGraph3D({ scene: vs, height = 400 }: { scene: VScene; heig
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
+    enableSlowSpin(controls);
     controls.minDistance = range * 0.4;
     controls.maxDistance = range * 6;
 

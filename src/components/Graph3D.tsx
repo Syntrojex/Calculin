@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { enableSlowSpin } from "@/lib/slow-spin";
 import { realParse } from "@/lib/real-parse";
 
 interface Graph3DProps {
@@ -76,6 +77,7 @@ export function Graph3D({ expression, range = 5, resolution = 80, fillParent = f
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
+    enableSlowSpin(controls);
     controls.minDistance = range * 0.45;
     controls.maxDistance = range * 7;
     controls.maxPolarAngle = Math.PI * 0.97;
