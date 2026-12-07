@@ -9,7 +9,7 @@
 **Derivatives · Integrals · Equations · Limits · 2D/3D Graphs · Matrices · Complex Numbers · LaTeX**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-calculin.vercel.app-2563eb?style=for-the-badge)](https://calculin.vercel.app)
-![Version](https://img.shields.io/badge/Version-3.8.4-16a34a?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-3.8.5-16a34a?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-f0db4f?style=for-the-badge)
 
 **[🚀 Open App](https://calculin.vercel.app)** · **[🐛 Report Bug](https://github.com/Syntrojex/calculin/issues)** · **[💡 Request Feature](https://github.com/Syntrojex/calculin/issues)**
@@ -43,7 +43,7 @@ Whether you're working on calculus, algebra, matrices, complex numbers, graphing
 
 ---
 
-## 🛠️ 14 Math Tools
+## 🛠️ Math Tools
 
 Every tool comes with full step-by-step working, and any result can be exported as LaTeX.
 
@@ -51,7 +51,6 @@ Every tool comes with full step-by-step working, and any result can be exported 
 |---|---|
 | 🧮 **Derivative Solver** | Calculate derivatives with step-by-step solutions |
 | ∫ **Integration Solver** | Solve definite and indefinite integrals |
-| 📐 **Calculus+** | Partial derivatives, extrema (1D & 2D), double integrals |
 | ∞ **Limits Calculator** | Evaluate limits, including one-sided limits and infinity |
 | 🔢 **Equation Solver** | Solve linear, quadratic & polynomial equations — includes 3D implicit surface plotting |
 | 🔲 **Matrix Calculator** | Determinants, inverses, rank, Cramer's rule, and more |
@@ -81,23 +80,8 @@ Every tool comes with full step-by-step working, and any result can be exported 
 calculin/
 ├── src/
 │   ├── components/          # All math tool components
-│   │   ├── DerivativeSolver.tsx
-│   │   ├── IntegrationSolver.tsx
-│   │   ├── GraphPlotter.tsx
-│   │   ├── Graph3D.tsx
-│   │   ├── MatrixCalculator.tsx
-│   │   ├── MathInput.tsx    # Math keyboard input field
-│   │   ├── MathKeypad.tsx   # On-screen math keyboard
-│   │   ├── ui/              # shadcn/ui primitives
-│   │   └── ...more
-│   │
 │   ├── routes/              # TanStack Router pages
 │   ├── lib/                 # Math engine & utilities
-│   │   ├── math-solver.ts
-│   │   ├── math-format.ts
-│   │   ├── number-format.ts
-│   │   └── utils.ts
-│   │
 │   ├── contexts/            # Settings & theme context
 │   └── hooks/               # Custom React hooks
 │
