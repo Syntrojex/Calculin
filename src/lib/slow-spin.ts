@@ -3,7 +3,7 @@ import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js
 export function enableSlowSpin(controls: OrbitControls, resumeDelayMs = 900) {
   if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.0;
+  controls.autoRotateSpeed = 1.1;
   let timer: number | undefined;
   controls.addEventListener("start", () => {
     window.clearTimeout(timer);
