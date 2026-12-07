@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy-policy")({
 
 function PrivacyPolicyPage() {
   return (
-    <LegalPageLayout title="Privacy Policy" lastUpdated="November 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="December 2026">
       <section>
         <h2>Our Approach to Privacy</h2>
         <p>
@@ -26,8 +26,9 @@ function PrivacyPolicyPage() {
           Calculin uses your browser's local storage to remember your preferences —
           things like your chosen theme, accent color, decimal precision, default graph
           range, and whether step-by-step solutions are shown by default. This data
-          stays on your device and is never transmitted anywhere. Clearing your
-          browser's site data will reset these preferences to their defaults, and
+          stays on your device and is never transmitted anywhere. Your browser also keeps
+          the tool you were last using in session storage so the page reopens where you left
+          off. Clearing your browser's site data will reset these preferences to their defaults, and
           uninstalling the browser removes them entirely.
         </p>
       </section>
@@ -36,11 +37,27 @@ function PrivacyPolicyPage() {
         <h2>What We Don't Collect</h2>
         <ul>
           <li>No account registration, so there's no name, email, or password on file anywhere.</li>
-          <li>No tracking cookies and no third-party advertising trackers of any kind.</li>
-          <li>No server-side logging of the math expressions or numbers you enter.</li>
-          <li>No location tracking, device fingerprinting, or analytics beacons.</li>
+          <li>No advertising trackers and no advertising cookies of any kind.</li>
+          <li>No server-side logging of the math expressions or numbers you enter — they never leave your device.</li>
+          <li>No precise location tracking and no device fingerprinting.</li>
           <li>No selling or sharing of personal data — we simply don't have any to sell.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Anonymous Usage Statistics</h2>
+        <p>
+          Calculin uses Google Analytics to count visits and understand which tools are
+          used, so the site can be improved. It records general information such as pages
+          viewed, approximate country, and device and browser type, and may set cookies or
+          similar identifiers for that purpose. It never receives the math expressions or
+          numbers you type. You can block this with your browser's privacy settings or a
+          content blocker, and Calculin will work exactly the same. Google's handling of this
+          data is described in{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            Google's policy
+          </a>.
+        </p>
       </section>
 
       <section>
