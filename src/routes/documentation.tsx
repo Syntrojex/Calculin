@@ -8,7 +8,7 @@ export const Route = createFileRoute("/documentation")({
 
 function DocumentationPage() {
   return (
-    <LegalPageLayout title="Documentation" lastUpdated="November 2026">
+    <LegalPageLayout title="Documentation" lastUpdated="December 2026">
       <section>
         <h2>Welcome to Calculin</h2>
         <p>
@@ -23,52 +23,76 @@ function DocumentationPage() {
       <section>
         <h2>Calculus Tools</h2>
         <p>
-          <strong>Derivative</strong> finds f'(x) for polynomials, trigonometric functions,
-          and exponentials, including higher-order derivatives (2nd, 3rd, and beyond),
-          with each application of the power, chain, or trig rule shown as its own step.
+          <strong>Derivative</strong> finds f'(x) for polynomials, trigonometric and inverse
+          trigonometric functions, exponentials, logarithms and roots — including products,
+          quotients and nested functions — and higher-order derivatives (2nd, 3rd and beyond),
+          with each product, quotient, chain or trig rule shown as its own step.
         </p>
         <p>
-          <strong>Integral</strong> handles definite integrals (using Simpson's Rule for
-          high numerical accuracy), indefinite integrals (using a recursive symbolic
-          solver that knows the power rule, sum rule, and trig and exponential forms with
-          linear substitution), and double integrals over a rectangular region.
+          <strong>Integral</strong> solves definite and indefinite integrals. Indefinite integrals
+          use a symbolic solver (power rule, sums, trig and exponential forms, substitution,
+          integration by parts and more); definite integrals give an exact value when one exists
+          and a high-accuracy numerical value otherwise. If an integral is too complex to solve,
+          Calculin stops after 7 seconds and tells you, instead of freezing the page.
         </p>
         <p>
-          <strong>Calc+</strong> covers partial derivatives with respect to any chosen
-          variable.
+          <strong>Double ∫</strong> evaluates double integrals over a rectangular region, and
+          <strong> Partial Deriv.</strong> finds partial derivatives with respect to any variable.
         </p>
         <p>
-          <strong>Limits</strong> numerically approximates one-sided and two-sided
-          limits, including limits at infinity, by sampling values that approach the
-          target from both directions.
+          <strong>Limits</strong> evaluates two-sided and one-sided limits, including limits at
+          infinity, and explains the method — direct substitution, L'Hôpital's rule, or the
+          degree rule for rational functions — or shows a table of values when none applies.
+        </p>
+        <p>
+          <strong>Piecewise</strong> lets you define a function in several pieces, evaluates it at
+          any point, checks continuity at the boundaries (jump, removable or infinite
+          discontinuities) and graphs it with open and closed endpoints.
         </p>
       </section>
 
       <section>
-        <h2>Algebra & Equations</h2>
-        <p>
-          <strong>Equations</strong> solves linear and quadratic equations from any valid
-          algebraic form — you can type the full equation (terms on either side) and
-          Calculin extracts the coefficients automatically, rather than asking you to
-          isolate them by hand.
-        </p>
-        <p>
-          The same tab also includes a dedicated <strong>Graph Equation</strong> tool:
-          type an equation using x, x and y, or x, y and z, and Calculin automatically
-          renders a 2D function graph, a 2D implicit curve (like a circle or ellipse), or
-          a 3D implicit surface (like a sphere or plane), depending on how many variables
-          you use.
-        </p>
-      </section>
-
-      <section>
-        <h2>Other Tools</h2>
+        <h2>Algebra Tools</h2>
         <ul>
-          <li><strong>Matrix</strong> — addition, subtraction, multiplication, determinant, inverse, transpose, rank, row echelon form, and Cramer's Rule.</li>
-          <li><strong>Complex</strong> — arithmetic, modulus/argument, polar-to-rectangular conversion, powers, principal roots, and De Moivre's Theorem.</li>
-          <li><strong>Num Systems</strong> — convert any number between bases 2 through 36, with the full division/remainder working shown.</li>
-          <li><strong>Graph</strong> — 2D function plotting with Compare Mode (overlay multiple functions with automatic intersection-point detection), and a fully interactive, color-mapped 3D surface plotter you can rotate and zoom.</li>
+          <li><strong>Equations</strong> — Linear, Quadratic, and Any Equation modes. Type the full equation (terms on either side) and Calculin extracts everything itself, shows the roots, and plots the graph.</li>
+          <li><strong>Matrix</strong> — A + B, A − B, A × B, k·A, Aⁿ, determinant, inverse, transpose, trace, adjugate, rank, row echelon form (REF/RREF), Cramer's rule, Gauss–Jordan solving of A·x = b, and eigenvalues &amp; eigenvectors, with working shown.</li>
+          <li><strong>Vectors</strong> — 2D and 3D: sum and difference, scaling, magnitude, unit vector, dot and cross product, angle between vectors, projections, parallel/orthogonal test, distance, midpoint, area, direction cosines and the triple product.</li>
+          <li><strong>Complex</strong> — arithmetic, modulus and argument, polar ↔ rectangular form, powers, roots, exponentials, logarithms and De Moivre's Theorem.</li>
+          <li><strong>Num Systems</strong> — convert any number (including fractions and very large values) between bases 2 and 36 and do arithmetic in any base, using exact big-number arithmetic, with the division/remainder working shown.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Graph</h2>
+        <p>
+          The <strong>2D</strong> graph plots one or several functions at once with
+          intersection-point detection, and also understands parametric curves, polar curves,
+          implicit curves (such as circles and ellipses) and inequalities. Drag to pan, scroll
+          or pinch to zoom, and double-click to reset.
+        </p>
+        <p>
+          The <strong>3D</strong> graph draws explicit surfaces z = f(x, y), implicit surfaces
+          (such as a sphere or plane) and parametric surfaces with a colour map. The view turns
+          slowly by itself; grab it to rotate, zoom or pan it yourself, and it resumes turning
+          when you let go. You can go fullscreen and save any graph as an image.
+        </p>
+      </section>
+
+      <section>
+        <h2>Definitions &amp; Formula Sheet</h2>
+        <p>
+          Two reference sections sit next to the calculators: <strong>Definitions</strong> —
+          hundreds of key terms from calculus, algebra, vectors, matrices and more — and the{" "}
+          <strong>Formula Sheet</strong>, a collection of the formulas used across the tools.
+        </p>
+      </section>
+
+      <section>
+        <h2>Typing Math</h2>
+        <p>
+          Every input shows a live preview of the expression as you type, and the on-screen math
+          keypad inserts symbols and functions for you, so you never have to memorise the syntax.
+        </p>
       </section>
 
       <section>
@@ -78,7 +102,7 @@ function DocumentationPage() {
           fraction, or scientific notation for results; control decimal precision (1–10
           places); toggle step-by-step solutions and auto-calculate on by default; switch
           between radians and degrees; pick an accent color and light/dark theme; and
-          adjust the default graph range and step-reveal animation speed. Every
+          adjust the default graph range and step-reveal animation speed. On a phone, Settings (and the About, Documentation, Feedback and legal pages) live behind the gear button. Every
           preference is saved automatically in your browser and restored next time you visit.
         </p>
       </section>
