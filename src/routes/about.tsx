@@ -34,10 +34,10 @@ function AboutPage() {
       <section>
         <h2>Who Built It</h2>
         <p>
-          Calculin is developed by <strong>Muhammad Mustafa Amir</strong> — also
-          known as <strong>Syntrojex</strong>, which is his GitHub handle as well.
-          He is a BS Software Engineering student at FAST National University,
-          Lahore.
+          Calculin is the work of <strong>Muhammad Mustafa Amir</strong> — a software
+          engineer from <strong>FAST National University (FAST-NUCES), Lahore</strong>, where
+          he is completing his BS in Software Engineering. Online he goes by{" "}
+          <strong>Syntrojex</strong>, which is also his GitHub handle.
         </p>
       </section>
 
