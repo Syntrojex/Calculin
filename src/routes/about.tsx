@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <LegalPageLayout title="About Calculin" lastUpdated="November 2026">
+    <LegalPageLayout title="About Calculin" lastUpdated="December 2026">
       <section>
         <h2>What is Calculin?</h2>
         <p>
@@ -25,9 +25,9 @@ function AboutPage() {
         <p>
           Most calculators online either hide their steps behind a paywall or don't
           show them at all. Calculin was built to fix that: derivatives, integrals,
-          equations, matrices, complex numbers, number systems,
-          2D/3D graphing, definitions and formula sheets with worked solutions — all free, all in
-          one place, with no account required.
+          limits, equations, matrices, vectors, complex numbers, number
+          systems, 2D/3D graphing, plus definitions and formula sheets — 12 calculators and
+          2 reference sections, all free, all in one place, with no account required.
         </p>
       </section>
 
@@ -74,7 +74,13 @@ function AboutPage() {
       <section>
         <h2>Version</h2>
         <p>
-          You're using <strong>Calculin v3.8.4</strong> — the <strong>Exception Handling Update</strong>: every calculator now explains clearly what is wrong with a mistyped input (missing brackets, too many signs, empty fields, invalid digits…) instead of guessing or staying silent. Calculin follows{" "}
+          You're using <strong>Calculin v3.8.5</strong> — the <strong>Precision &amp; Polish Update</strong>:
+          a redesigned glass-style interface in light and dark, a new mobile layout with a floating
+          navigation bar, a live preview of what you type, and 3D graphs that slowly turn on their
+          own until you grab them. Under the hood, every calculator was re-checked against
+          independent methods across tens of thousands of test cases, number-system conversion
+          now uses exact big-number arithmetic, and integrals that are too complex stop after
+          7 seconds with a clear message instead of freezing the page. Calculin follows{" "}
           <a href="https://semver.org" target="_blank" rel="noopener noreferrer">
             semantic versioning
           </a>{" "}
