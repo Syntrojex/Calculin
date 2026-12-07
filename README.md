@@ -36,10 +36,10 @@ Whether you're working on calculus, algebra, matrices, complex numbers, graphing
 
 ## 📸 Preview
 
-| Home Page | 3D Graph |
-|:---------:|:--------:|
-| <img src="./screenshots/home-page.png" width="100%" alt="Calculin home page — all tools"/> | <img src="./screenshots/3d-graph.png" width="100%" alt="Interactive 3D Graphing"/> |
-| All 14 tools in one place | Interactive 3D Graphing |
+
+| Home Page |
+|:---------:|
+| <img src="./screenshots/home-page.png" width="100%" alt="Calculin home page — all tools"/> |
 
 ---
 
