@@ -8,13 +8,13 @@ export const Route = createFileRoute("/terms-of-service")({
 
 function TermsOfServicePage() {
   return (
-    <LegalPageLayout title="Terms of Service" lastUpdated="November 2026">
+    <LegalPageLayout title="Terms of Service" lastUpdated="December 2026">
       <section>
         <h2>1. Overview</h2>
         <p>
           These Terms of Service ("Terms") govern your access to and use of Calculin,
           a free online calculator suite covering calculus, algebra,
-          complex numbers, number systems, and graphing.
+          matrices, vectors, complex numbers, number systems, and graphing.
           By using Calculin, you agree to these Terms in full.
         </p>
       </section>
