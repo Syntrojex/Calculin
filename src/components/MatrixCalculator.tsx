@@ -13,7 +13,11 @@ import { useSettings, type Settings } from "@/contexts/SettingsContext";
 import { useAutoRun } from "@/hooks/useAutoRun";
 import { StepsReveal } from "./StepsReveal";
 import { MathTex } from "./MathTex";
-import { toFraction, toFractionLatex, formatNumber } from "@/lib/number-format";
+import { formatNumber } from "@/lib/number-format";
+import { toFractionLatex as exactLatex, exactText } from "@/lib/exact-format";
+// Exact fractions / radicals when the value really is one, honest decimals otherwise (never a fake fraction for √2, never 0 for 0.0001).
+const toFractionLatex = (v: number, _maxDen?: number) => exactLatex(v);
+const toFraction = (v: number, _maxDen?: number) => exactText(v);
 import { trace as matTrace, scalarMultiple, matrixPower, adjugate, eigen, solveSystemGeneral } from "@/lib/matrix-extra";
 import { Input } from "@/components/ui/input";
 
@@ -117,7 +121,7 @@ function minorOf(a: number[][], skipRow: number, skipCol: number): number[][] {
  *  bigger (each minor's own value is computed directly rather than
  *  recursively broken down further, so a 5×5 doesn't explode into an
  *  unreadable wall of nested minors). */
-function determinantWithSteps(a: number[][], steps: string[]): number {
+export function determinantWithSteps(a: number[][], steps: string[]): number {
   const n = a.length;
   if (n === 1) {
     steps.push(`##Determinant (1×1)\n$$\\det(A) = ${fmtCell(a[0][0])}$$`);
@@ -164,7 +168,7 @@ function determinantWithSteps(a: number[][], steps: string[]): number {
  *  elimination on the augmented [A | I] matrix (shown step by step) for
  *  anything 3×3 or larger. Returns null (with an explanatory step) if A is
  *  singular. */
-function inverseWithSteps(a: number[][], settings: Settings, steps: string[]): number[][] | null {
+export function inverseWithSteps(a: number[][], settings: Settings, steps: string[]): number[][] | null {
   const n = a.length;
   const d = mathDet(a) as number;
 
@@ -223,7 +227,7 @@ function inverseWithSteps(a: number[][], settings: Settings, steps: string[]): n
 /** Gaussian elimination to Row Echelon Form, optionally continuing on to
  *  Reduced Row Echelon Form (clearing entries ABOVE each pivot too, not
  *  just below). */
-function gaussianElim(matrix: number[][], toRREF: boolean): { ref: number[][]; steps: string[]; rank: number } {
+export function gaussianElim(matrix: number[][], toRREF: boolean): { ref: number[][]; steps: string[]; rank: number } {
   const rows = matrix.length;
   if (rows === 0) return { ref: [], steps: [], rank: 0 };
   const cols = matrix[0].length;
@@ -309,10 +313,12 @@ function SizeStepper({ value, onChange, aria }: { value: number; onChange: (n: n
   );
 }
 
-function MatrixGrid({ label, rows, cols, values, onCellChange, onRows, onCols }: {
+function MatrixGrid({ label, rows, cols, values, onCellChange, onRows, onCols, onSubmit }: {
   label: string;
   onRows?: (n: number) => void;
   onCols?: (n: number) => void;
+  /** Enter on the last row runs the calculation. */
+  onSubmit?: () => void;
   rows: number;
   cols: number;
   values: string[][];
@@ -336,9 +342,13 @@ function MatrixGrid({ label, rows, cols, values, onCellChange, onRows, onCols }:
         focusCell(Math.max(0, r - 1), c);
         break;
       case "ArrowDown":
-      case "Enter":
         e.preventDefault();
         focusCell(Math.min(rows - 1, r + 1), c);
+        break;
+      case "Enter":
+        e.preventDefault();
+        if (r >= rows - 1 && onSubmit) onSubmit();
+        else focusCell(Math.min(rows - 1, r + 1), c);
         break;
       case "ArrowLeft":
         if (el.selectionStart === 0 && el.selectionEnd === 0) {
@@ -578,7 +588,16 @@ export function MatrixCalculator() {
       setResult(null);
       setResultMatrix(null);
     }
-  }, [op, gridA, gridB, vecB, rowsA, colsA, rowsB, colsB, settings]);
+  }, [op, gridA, gridB, vecB, scalarIn, rowsA, colsA, rowsB, colsB, settings]);
+
+  // With auto-calculate off, an old answer must not stay on screen once the inputs change.
+  useEffect(() => {
+    if (settings.autoCalculate) return;
+    setResult(null); setResultMatrix(null); setSteps([]); setError(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [op, scalarIn, gridA, gridB, vecB, rowsA, colsA, rowsB, colsB, settings.autoCalculate]);
+
+  const calcIfManual = () => { if (!settings.autoCalculate) calculate(); };
 
   useAutoRun([op, scalarIn, gridA, gridB, vecB, rowsA, colsA, rowsB, colsB, settings.decimalPlaces, settings.numberForm], calculate, settings.autoCalculate);
 
@@ -636,7 +655,7 @@ export function MatrixCalculator() {
                   </Select>
                 </div>
               </div>
-              <MatrixGrid label="Matrix A" rows={rowsA} cols={colsA} values={gridA} onCellChange={setCellA} onRows={changeRowsA} onCols={changeColsA} />
+              <MatrixGrid label="Matrix A" rows={rowsA} cols={colsA} values={gridA} onCellChange={setCellA} onRows={changeRowsA} onCols={changeColsA} onSubmit={calcIfManual} />
             </div>
 
             {needsB && (
@@ -658,7 +677,7 @@ export function MatrixCalculator() {
                     </Select>
                   </div>
                 </div>
-                <MatrixGrid label="Matrix B" rows={rowsB} cols={colsB} values={gridB} onCellChange={setCellB} onRows={changeRowsB} onCols={changeColsB} />
+                <MatrixGrid label="Matrix B" rows={rowsB} cols={colsB} values={gridB} onCellChange={setCellB} onRows={changeRowsB} onCols={changeColsB} onSubmit={calcIfManual} />
               </div>
             )}
           </div>
@@ -666,7 +685,7 @@ export function MatrixCalculator() {
           {needsScalar && (
             <div className="space-y-1 max-w-xs">
               <Label className="text-xs">{op === "scalar" ? "Scalar k" : "Power n (whole number; negative = inverse)"}</Label>
-              <Input value={scalarIn} onChange={(e) => setScalarIn(e.target.value)} inputMode="decimal" />
+              <Input value={scalarIn} onChange={(e) => setScalarIn(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); calculate(); } }} inputMode="decimal" />
             </div>
           )}
 
@@ -677,6 +696,7 @@ export function MatrixCalculator() {
               cols={1}
               values={vecB.map((v) => [v])}
               onCellChange={(r, _c, v) => setVecCell(r, v)}
+              onSubmit={calcIfManual}
             />
           )}
 

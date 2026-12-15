@@ -68,13 +68,27 @@ export function matrixPower(a: Mat, n: number): MatOut {
     base = invert(a);
     steps.push(`##Negative Power\n$$A^{${n}} = (A^{-1})^{${-n}}, \\qquad A^{-1} = ${matTex(base)}$$`);
   }
-  let result = identity(size);
   const e = Math.abs(n);
-  for (let i = 1; i <= e; i++) {
-    result = mul(result, base).map((r) => r.map(clean));
-    if (e <= 6 || i === e) steps.push(`##$${n < 0 ? "A^{-1}" : "A"}^{${i}}$\n$$${matTex(result)}$$`);
+  const B = n < 0 ? "(A^{-1})" : "A";
+  const wrap = (v: number) => (v < 0 ? `(${numTex(v)})` : numTex(v));
+  let result = identity(size);
+  if (e === 0) {
+    steps.push(`##Zero Power\n$$A^0 = I$$\n$$${matTex(result)}$$`);
+    return { text: "", matrix: result, steps };
   }
-  if (e === 0) steps.push(`##Zero Power\n$$A^0 = I$$\n$$${matTex(result)}$$`);
+  result = base.map((r) => r.map(clean));
+  steps.push(`##$${B}^{1}$\n$$${B}^{1} = ${matTex(result)}$$`);
+  for (let i = 2; i <= e; i++) {
+    const prev = result;
+    const prod = mul(prev, base).map((r) => r.map(clean));
+    // every entry written out as its own row × column dot product
+    const expr = prev.map((row) => base[0].map((_, j) => row.map((v, k) => `${wrap(v)}\\cdot ${wrap(base[k][j])}`).join(" + ")).join(" & ")).join("\\\\");
+    steps.push(
+      `##$${B}^{${i}} = ${B}^{${i - 1}} \\cdot ${B}$\n$$${B}^{${i}} = ${matTex(prev)}\\cdot ${matTex(base)}$$\n$$= \\begin{bmatrix}${expr}\\end{bmatrix}$$\n$$= ${matTex(prod)}$$`,
+    );
+    result = prod;
+  }
+  if (n < 0) steps.push(`##Result\n$$A^{${n}} = ${matTex(result)}$$`);
   return { text: "", matrix: result, steps };
 }
 
@@ -151,7 +165,7 @@ function nullspace(m: Mat): number[][] {
     v[f] = 1;
     pivots.forEach((pc, r) => { v[pc] = -a[r][f]; });
     // clear denominators so the vector is pretty when it is rational
-    const fr = v.map((x) => toFrac(clean(x), 1000));
+    const fr = v.map((x) => ratio(x));
     if (fr.every(Boolean)) {
       let l = 1;
       fr.forEach((q) => { const d = q![1]; l = (l * d) / gcd(l, d); });
@@ -161,6 +175,11 @@ function nullspace(m: Mat): number[][] {
     }
     return v.map(clean);
   });
+}
+/** Nearest simple fraction (denominator ≤ 1000) when x is within 1e-7 of one, else null. */
+function ratio(x: number): [number, number] | null {
+  for (let q = 1; q <= 1000; q++) { const p = Math.round(x * q); if (Math.abs(x - p / q) < 1e-7) return [p, q]; }
+  return null;
 }
 const gcd = (a: number, b: number): number => { a = Math.round(a); b = Math.round(b); while (b) { [a, b] = [b, a % b]; } return Math.abs(a); };
 
@@ -173,7 +192,13 @@ export function eigen(a: Mat, fmt: Fmt): MatOut {
     .map((t, idx) => { const sign = t.c < 0 ? "-" : idx === 0 ? "" : "+"; const abs = Math.abs(t.c); const co = abs === 1 && t.i > 0 ? "" : numTex(abs); const lam = t.i === 0 ? "" : t.i === 1 ? "\\lambda" : `\\lambda^{${t.i}}`; return `${sign}${co}${lam}`; }).join(" ");
   const steps: string[] = [`##Given\n$$A = ${matTex(a)}$$`];
   steps.push(`##Characteristic Equation\n$$\\det(A - \\lambda I) = 0 \\;\\Rightarrow\\; ${polyTex} = 0$$`);
-  const roots = rootsOfPolynomial(cp);
+  // The polynomial solver can report one repeated root as several entries (e.g. 4 ×2 and 4) —
+  // merge equal roots so each eigenvalue is listed once with its full multiplicity.
+  const roots: { re: number; im: number; mult: number }[] = [];
+  for (const r of rootsOfPolynomial(cp)) {
+    const same = roots.find((q) => Math.abs(q.re - r.re) < 1e-6 * Math.max(1, Math.abs(r.re)) && Math.abs(q.im - r.im) < 1e-6);
+    if (same) same.mult += r.mult; else roots.push({ ...r });
+  }
   const lines: string[] = [];
   const evTex: string[] = [];
   roots.forEach((r) => {
