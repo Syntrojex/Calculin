@@ -1,13 +1,5 @@
 import type { RefObject } from "react";
 
-/**
- * Downloads a <canvas> element (found inside `container`, or passed directly)
- * as a PNG file. Flattens onto the app's actual theme background color first —
- * canvases here often render with a transparent background (alpha:true) so
- * they composite nicely inside a card, but exporting that as-is leaves the
- * PNG's background transparent, which most image viewers just show as plain
- * white. This way the download looks like what's actually on screen.
- */
 export async function downloadCanvasPNG(
   source: HTMLCanvasElement | RefObject<HTMLDivElement | null> | RefObject<HTMLCanvasElement | null>,
   filename: string
@@ -46,7 +38,6 @@ export async function downloadCanvasPNG(
   URL.revokeObjectURL(url);
 }
 
-/** Sanitizes an arbitrary math expression into a safe-ish filename fragment. */
 export function slugifyForFilename(expr: string, maxLen = 24): string {
   const cleaned = expr.replace(/[^a-zA-Z0-9+\-*/^().]/g, "").slice(0, maxLen);
   return cleaned || "graph";
