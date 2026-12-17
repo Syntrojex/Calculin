@@ -1,10 +1,7 @@
 // Exact-or-honest number formatting shared by the Vector and Matrix calculators.
 const gcdInt = (a: number, b: number): number => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
 
-/** Exact LaTeX for a computed number: integer → whole number; simple fraction → \frac;
- *  a·√n / d → radical form (so |(1,2,3)| shows √14, not a made-up fraction);
- *  anything else → a rounded decimal. (The shared continued-fraction helper would happily
- *  turn √14 into 3476/929, which is misleading.) */
+
 export function toFractionLatex(value: number): string {
   if (!Number.isFinite(value)) return (value > 0 ? "\\infty" : value < 0 ? "-\\infty" : "\\text{NaN}");
   const neg = value < 0, x = Math.abs(value);
@@ -31,8 +28,6 @@ export function toFractionLatex(value: number): string {
   return `${sign}${dec}`;
 }
 
-/** Plain-text twin of toFractionLatex: integer, simple fraction (p/q), or a rounded decimal —
- *  never a made-up fraction for an irrational number or a vanishing 0 for a tiny one. */
 export function exactText(value: number): string {
   if (!Number.isFinite(value)) return value > 0 ? "∞" : value < 0 ? "-∞" : "NaN";
   const neg = value < 0, x = Math.abs(value);
