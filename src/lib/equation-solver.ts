@@ -1,19 +1,3 @@
-/**
- * General equation solver — the engine behind the Equations calculator.
- *
- * Handles, from one text box:
- *   • polynomial equations of ANY degree (exact rational roots + factoring,
- *     exact quadratic factor, numeric complex roots for what is left)
- *   • rational equations (denominators cleared, extraneous roots rejected)
- *   • everything else in one variable — radicals, |x|, trig, exp, log, mixes —
- *     by a careful numeric scan (sign changes, tangent/double roots, poles
- *     rejected) with every root verified by substitution
- *   • inequalities  (<, >, ≤, ≥) → interval answer
- *   • systems of equations (comma / semicolon / new-line separated) →
- *     exact linear solve with row-reduction steps, numeric Newton otherwise
- *
- * Output uses the same `##Title\n$$latex$$` step format as every other solver.
- */
 import { parse, evaluate, type MathNode } from "mathjs";
 import { cleanExpression } from "./expression-clean";
 import { polyFromNode, rationalFromNode, polyToString } from "./math-solver";
