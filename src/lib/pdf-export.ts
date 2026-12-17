@@ -1,10 +1,6 @@
 import type { FormulaTopic } from "./formula-sheet-data";
 import { latexToPlainText, sanitizeAsciiForPdf } from "./latex-to-text";
 
-// A deliberately fixed palette (not the app's live oklch-based theme
-// variables) so the PDF always looks the same regardless of which
-// dark/light/accent theme is active on screen — colors as [R, G, B] 0-255
-// triples, since jsPDF's setFillColor/setTextColor take plain RGB.
 const COLORS = {
   headerFrom: [79, 70, 229] as [number, number, number], // indigo-600
   headerTo: [124, 58, 237] as [number, number, number], // violet-600
@@ -22,15 +18,6 @@ function formatGeneratedDate(): string {
   return new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 }
 
-/**
- * A formula containing \begin{bmatrix}...\end{bmatrix} used to be flattened
- * by latexToPlainText into a single run like "[a b ; c d]" and then
- * word-wrapped like ordinary prose — on a narrow PDF viewer (a phone) that
- * wrap could land mid-row, and even unwrapped it never looked like an
- * actual grid. This splits a formula's LaTeX into alternating plain-text
- * and matrix segments instead, so each matrix can be drawn as a real
- * bracketed grid (see drawMatrixGrid) rather than flattened text.
- */
 type FormulaSegment = { type: "text"; content: string } | { type: "matrix"; rows: string[][] };
 
 function splitFormulaSegments(latex: string): FormulaSegment[] {
@@ -48,9 +35,6 @@ function splitFormulaSegments(latex: string): FormulaSegment[] {
   return segments;
 }
 
-/** Pixel footprint a matrix grid will take at the given font size — needed
- *  up front to lay out whatever text comes before/after it on the same
- *  line. */
 function measureMatrixGrid(pdf: import("jspdf").jsPDF, rows: string[][], fontSize: number): { width: number; height: number; cellW: number; cellH: number } {
   pdf.setFont("courier", "normal");
   pdf.setFontSize(fontSize);
@@ -65,9 +49,6 @@ function measureMatrixGrid(pdf: import("jspdf").jsPDF, rows: string[][], fontSiz
   return { width: cols * cellW + bracketW * 2, height: rows.length * cellH, cellW, cellH };
 }
 
-/** Draws an actual bracketed grid — real rows and columns, not flattened
- *  text — so a matrix still reads as a matrix at any width or in a mobile
- *  PDF viewer's reflow mode. Returns the space it occupied. */
 function drawMatrixGrid(
   pdf: import("jspdf").jsPDF,
   rows: string[][],
@@ -106,9 +87,6 @@ function drawMatrixGrid(
   return { width, height };
 }
 
-/** Read-only counterpart to drawFormulaSegments — computes the total width
- *  and height the segments will occupy, without drawing anything, so the
- *  caller can size the card BEFORE any drawing happens. */
 function measureFormulaSegments(
   pdf: import("jspdf").jsPDF,
   segments: FormulaSegment[],
@@ -132,13 +110,6 @@ function measureFormulaSegments(
   return { width, height: maxHeight };
 }
 
-/**
- * Draws one formula's segments left to right on a single baseline, mixing
- * plain text runs with matrix grids — e.g. "[a b; c d]^-1 = 1/(ad-bc) x
- * [d -b; -c a]" becomes: text, matrix, text, matrix, all aligned on one
- * row. Returns the total width and height used, so the caller can size the
- * card around it.
- */
 function drawFormulaSegments(
   pdf: import("jspdf").jsPDF,
   segments: FormulaSegment[],
@@ -151,8 +122,6 @@ function drawFormulaSegments(
   let maxHeight = fontSize + 7;
   const textBaselineOffset = fontSize * 0.75;
 
-  // First pass: measure total height (the tallest matrix present) so every
-  // text run's baseline can be vertically centered against it.
   for (const seg of segments) {
     if (seg.type === "matrix") {
       const { height } = measureMatrixGrid(pdf, seg.rows, fontSize);
@@ -179,15 +148,6 @@ function drawFormulaSegments(
   return { width: cursorX - x, height: maxHeight };
 }
 
-/**
- * Draws a formula topic straight to jsPDF using its native text/shape API —
- * no DOM screenshot at all. The previous html2canvas-based approach tried
- * to rasterize dozens of fully-rendered KaTeX formulas (each one hundreds
- * of nested DOM nodes) in a single pass, which could hang the tab for a
- * long time (or indefinitely) on slower devices. This is slower to author
- * but fast and reliable to run: pure vector/text drawing, nothing to wait
- * on, nothing that can freeze the page.
- */
 export async function exportFormulaSheetPDF(topic: FormulaTopic): Promise<void> {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF("p", "pt", "a4");
@@ -276,11 +236,7 @@ export async function exportFormulaSheetPDF(topic: FormulaTopic): Promise<void> 
     const hasMatrix = f.latex.includes("\\begin{bmatrix}");
 
     if (hasMatrix) {
-      // A matrix formula always gets its own full-width row (a grid needs
-      // room to breathe, and squeezing it into a half-width column is
-      // exactly what used to force it to wrap mid-row). Close out any
-      // dangling lone left-column card first, so the page still reads as
-      // clean rows.
+
       if (pendingLeftOnly) {
         y += leftColHeight + 12;
         pendingLeftOnly = false;
@@ -379,9 +335,7 @@ export async function exportFormulaSheetPDF(topic: FormulaTopic): Promise<void> 
       leftColHeight = cardHeight;
       pendingLeftOnly = true;
     }
-    // Advance y once per row (after the right column, or after a lone
-    // last left-column card), using the taller of the pair so rows never
-    // overlap.
+
     const isLastFormula = i === topic.formulas.length - 1;
     if (col === 1 || isLastFormula) {
       const rowHeight = col === 1 ? Math.max(leftColHeight, cardHeight) : cardHeight;
