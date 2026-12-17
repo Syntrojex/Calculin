@@ -2,9 +2,6 @@ import type { DefinitionTopic } from "./definitions-data";
 import { latexToPlainText, sanitizeAsciiForPdf } from "./latex-to-text";
 import { getShapeDiagramStandaloneSvg } from "./shape-diagram-svg";
 
-// Same fixed, hardcoded palette as pdf-export.ts (formula sheets) — kept
-// consistent across both PDF exports rather than reading the app's live
-// oklch-based theme variables.
 const COLORS = {
   headerFrom: [79, 70, 229] as [number, number, number],
   headerTo: [124, 58, 237] as [number, number, number],
@@ -22,12 +19,6 @@ function formatGeneratedDate(): string {
   return new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 }
 
-/** Rasterizes one of the shared shape-diagram SVGs to a PNG data URL via an
- *  offscreen canvas — jsPDF has no native SVG renderer, so this is how the
- *  same labeled diagrams a person sees on the Definitions page (radius,
- *  sector, cone slant height, …) end up in the downloaded PDF too, instead
- *  of being silently dropped. `scale` renders at higher-than-display
- *  resolution so the shape stays crisp at PDF print size. */
 function rasterizeDiagram(svgMarkup: string, scale = 3): Promise<{ dataUrl: string; width: number; height: number }> {
   return new Promise((resolve, reject) => {
     const svgBlob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
@@ -54,22 +45,11 @@ function rasterizeDiagram(svgMarkup: string, scale = 3): Promise<{ dataUrl: stri
   });
 }
 
-/** Converts a definition/example string that may contain inline `$...$`
- *  math segments into fully plain text, for jsPDF's text API — and
- *  sanitizes the surrounding prose too (not just the math parts), since
- *  plain English text can just as easily contain a stray em-dash, curly
- *  quote, or degree sign that jsPDF's built-in fonts can't render. */
 function plainize(text: string): string {
   const withMathConverted = text.replace(/\$([^$]+)\$/g, (_m, inner: string) => latexToPlainText(inner));
   return sanitizeAsciiForPdf(withMathConverted);
 }
 
-/**
- * Draws a definitions topic straight to jsPDF using its native text/shape
- * API — the same reliable, no-DOM-screenshot approach as pdf-export.ts
- * (formula sheets), single-column since definitions run longer than
- * formulas and read better at full width.
- */
 export async function exportDefinitionsPDF(topic: DefinitionTopic): Promise<void> {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF("p", "pt", "a4");
@@ -147,11 +127,6 @@ export async function exportDefinitionsPDF(topic: DefinitionTopic): Promise<void
   let y = drawHeaderBand(false) + 30;
   drawFooter();
 
-  // Pre-convert every diagram this topic's definitions reference, in
-  // parallel, before laying out any pages — keeps the layout loop below
-  // simple and synchronous, and avoids rasterizing the same shape twice
-  // when several definitions (e.g. "Radius" and "Circumference") point at
-  // the same diagram.
   const diagramImages = new Map<string, { dataUrl: string; width: number; height: number }>();
   await Promise.all(
     Array.from(new Set(topic.definitions.map((d) => d.diagram).filter((n): n is string => Boolean(n)))).map(
@@ -161,8 +136,6 @@ export async function exportDefinitionsPDF(topic: DefinitionTopic): Promise<void
         try {
           diagramImages.set(name, await rasterizeDiagram(svg));
         } catch {
-          // If rasterizing fails for any reason, that one definition just
-          // falls back to text-only — never blocks the rest of the export.
         }
       }
     )
