@@ -1,12 +1,4 @@
-/**
- * Precedence-aware parenthesis stripping.
- *
- * mathjs's toString() uses parenthesis:"keep" by default — it prints exactly
- * the ParenthesisNodes present in the tree. Removing *every* ParenthesisNode
- * (as the old helper did) therefore silently changes meaning:
- * "1*(a+b)" printed as "1*a+b". This helper removes only parentheses that are
- * redundant for the surrounding operator, and keeps the ones that matter.
- */
+
 import { ParenthesisNode, type MathNode } from "mathjs";
 
 type AnyNode = MathNode & { fn?: unknown; content?: MathNode; map: (cb: (child: MathNode, path: string) => MathNode) => MathNode };
