@@ -109,7 +109,6 @@ export function checkExpression(raw: string, o: CheckOpts = {}): string | null {
   return null;
 }
 
-/** For single numeric fields (bounds, scalars, limit points): empty / not a number / not real → a specific message. */
 export function checkNumberField(raw: string, label: string, evaluate: (s: string) => unknown, opts: { allowInfinity?: boolean } = {}): { value?: number; error?: string } {
   const t = (raw ?? "").trim();
   if (!t) return { error: `Please enter ${label}.` };
@@ -132,7 +131,6 @@ export function checkNumberField(raw: string, label: string, evaluate: (s: strin
 
 const RESERVED_NAMES = new Set(["e", "pi", "i", "tau", ...FUNCTION_WORDS.split("|")]);
 
-/** The "variable" field: one name like x, y, t, theta — not empty, not a number, not a function or constant. */
 export function checkVariableName(raw: string, label = "variable"): string | null {
   const t = String(raw ?? "").trim();
   if (!t) return `Please enter the ${label} (a single letter such as x).`;
